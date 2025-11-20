@@ -1,0 +1,96 @@
+/* Container layout */
+.posts-container {
+  max-width: 800px;
+  margin: 0px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Loading and error states */
+.loading,
+.error,
+.no-posts {
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.loading {
+  background: #f7f7f7;
+  color: #555;
+}
+
+.error {
+  background: #ffe0e0;
+  color: #a80000;
+}
+
+.no-posts {
+  background: #f0f8ff;
+  color: #333;
+}
+
+/* Post card styling */
+.post-card {
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 20px 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Post title and links */
+.post-card h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.4rem;
+}
+
+.post-card a {
+  text-decoration: none;
+  color: #007bff;
+  transition: color 0.2s ease;
+}
+
+.post-card a:hover {
+  color: #0056b3;
+}
+
+/* Post content */
+.post-card p {
+  margin: 8px 0;
+  color: #444;
+  line-height: 1.6;
+}
+
+.post-card small {
+  display: block;
+  margin-top: 12px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .posts-container {
+    padding: 0 10px;
+  }
+
+  .post-card {
+    padding: 16px;
+  }
+
+  .post-card h2 {
+    font-size: 1.2rem;
+  }
+}

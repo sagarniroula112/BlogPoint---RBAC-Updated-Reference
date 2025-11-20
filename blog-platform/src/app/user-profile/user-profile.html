@@ -1,0 +1,14 @@
+<div class="profile-container">
+  @if(isLoading) {
+  <div class="loading">Loading user profile...</div>
+  } @if(errorMessage) {
+  <div class="error">{{ errorMessage }}</div>
+  } @if(!isLoading && user) {
+  <div class="profile-card">
+    <h2>{{ user.name }}</h2>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Address:</strong> {{ user.address || 'Not provided' }}</p>
+    <p><strong>Joined:</strong> {{ user.createdAt | date : 'mediumDate' }}</p>
+  </div>
+  }
+</div>

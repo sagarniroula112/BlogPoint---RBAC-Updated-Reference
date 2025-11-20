@@ -1,0 +1,49 @@
+.profile-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 16px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.loading {
+  background: #f7f7f7;
+  color: #555;
+}
+
+.error {
+  background: #ffe0e0;
+  color: #a80000;
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-card h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  color: #007bff;
+}
+
+.profile-card p {
+  margin: 4px 0;
+  color: #444;
+}
+
+.profile-card strong {
+  color: #222;
+}

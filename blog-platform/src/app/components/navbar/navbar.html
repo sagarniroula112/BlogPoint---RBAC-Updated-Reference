@@ -1,0 +1,37 @@
+<nav class="navbar">
+  <div class="logo">
+    <a routerLink="/">Blog Point</a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/posts">All Posts</a></li>
+    <li><a routerLink="/posts/new">Create Post</a></li>
+    <!-- <li><a routerLink="/users">Users</a></li> -->
+    <li><a routerLink="/profile">Profile</a></li>
+    @if(!isLoggedIn) {
+    <li>
+      <a routerLink="/login">Login</a>
+    </li>
+    } @if(isLoggedIn) {
+    <li>
+      <a (click)="logout()" class="logout-btn">Logout</a>
+    </li>
+    }
+  </ul>
+
+  <div class="hamburger" (click)="toggleMenu()">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<ul class="mobile-menu" [class.active]="menuOpen">
+  <li><a routerLink="/" (click)="closeMenu()">Home</a></li>
+  <li><a routerLink="/posts" (click)="closeMenu()">All Posts</a></li>
+  <li><a routerLink="/posts/new" (click)="closeMenu()">Create Post</a></li>
+  <li><a routerLink="/users" (click)="closeMenu()">Users</a></li>
+  <li><a routerLink="/profile" (click)="closeMenu()">Profile</a></li>
+</ul>

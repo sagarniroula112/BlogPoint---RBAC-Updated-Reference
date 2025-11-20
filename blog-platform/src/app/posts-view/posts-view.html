@@ -1,0 +1,34 @@
+<div class="posts-container">
+  <!-- Loading State -->
+  @if(isLoading) {
+  <div class="loading">Loading posts...</div>
+  }
+
+  <!-- Error State -->
+  @if(errorMessage) {
+  <div class="error">
+    {{ errorMessage }}
+  </div>
+  }
+
+  <!-- No posts -->
+  @if(!isLoading && posts.length === 0) {
+  <div class="no-posts">No posts available.</div>
+  }
+
+  <!-- Posts List -->
+  @if(!isLoading && posts.length) {
+  <div>
+    @for (post of posts; track post.id) {
+    <div class="post-card">
+      <h2>
+        <a [routerLink]="['/posts', post.id]">{{ post.title }}</a>
+      </h2>
+      <p><strong>Author:</strong> {{ post.author?.name || 'Unknown' }}</p>
+      <p>{{ post.content }}</p>
+      <small>Created At: {{ post.createdAt | date : 'medium' }}</small>
+    </div>
+    }
+  </div>
+  }
+</div>
